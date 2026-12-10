@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">A drawn line becoming pixels</title>
+  <path d="M7 40c8 0 10-18 20-18 7 0 8 12 15 12" fill="none" stroke="#8190ff" stroke-linecap="round" stroke-width="3.5"/>
+  <rect x="46" y="19" width="6" height="6" rx="1" fill="#8190ff"/>
+  <rect x="46" y="31" width="6" height="6" rx="1" fill="#8190ff"/>
+  <rect x="46" y="43" width="6" height="6" rx="1" fill="#8190ff"/>
+  <rect x="56" y="31" width="6" height="6" rx="1" fill="#c8f56a"/>
+</svg>

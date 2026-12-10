@@ -1,0 +1,180 @@
+const menuButton = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('.main-nav');
+const isSpanish = document.documentElement.lang === 'es';
+const menuLabels = isSpanish
+  ? { open: 'Abrir navegación', close: 'Cerrar navegación' }
+  : { open: 'Open navigation', close: 'Close navigation' };
+
+if (menuButton && navigation) {
+  menuButton.addEventListener('click', () => {
+    const expanded = menuButton.getAttribute('aria-expanded') === 'true';
+    menuButton.setAttribute('aria-expanded', String(!expanded));
+    menuButton.setAttribute('aria-label', expanded ? menuLabels.open : menuLabels.close);
+    navigation.classList.toggle('open', !expanded);
+  });
+
+  navigation.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', menuLabels.open);
+      navigation.classList.remove('open');
+    });
+  });
+}
+
+const year = document.querySelector('#year');
+if (year) year.textContent = new Date().getFullYear();
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = window.matchMedia('(pointer: fine)').matches;
+const isPhone = window.matchMedia('(max-width: 760px) and (pointer: coarse)').matches;
+
+if (!reduceMotion) {
+  document.body.classList.add('page-entering');
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => document.body.classList.remove('page-entering'));
+  });
+
+  let navigationPending = false;
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+
+    const destination = new URL(link.href, window.location.href);
+    if (destination.origin !== window.location.origin || destination.pathname === window.location.pathname) return;
+    event.preventDefault();
+    if (navigationPending) return;
+    navigationPending = true;
+    document.body.classList.add('page-leaving');
+    window.setTimeout(() => window.location.assign(destination.href), 240);
+  });
+}
+
+if (!reduceMotion && finePointer) {
+  document.querySelectorAll('.interactive-surface').forEach((surface) => {
+    surface.addEventListener('pointermove', (event) => {
+      surface.classList.add('pointer-glow-active');
+      const bounds = surface.getBoundingClientRect();
+      surface.style.setProperty('--mouse-x', `${event.clientX - bounds.left}px`);
+      surface.style.setProperty('--mouse-y', `${event.clientY - bounds.top}px`);
+    });
+    surface.addEventListener('pointerleave', () => {
+      surface.classList.remove('pointer-glow-active');
+    });
+  });
+
+  document.querySelectorAll('.about-portrait-wrap').forEach((portrait) => {
+    portrait.addEventListener('pointermove', (event) => {
+      const bounds = portrait.getBoundingClientRect();
+      const image = portrait.querySelector('.about-portrait-base');
+      const imageBounds = image ? image.getBoundingClientRect() : bounds;
+      portrait.style.setProperty('--portrait-x', `${((event.clientX - bounds.left) / bounds.width) * 100}%`);
+      portrait.style.setProperty('--portrait-y', `${((event.clientY - bounds.top) / bounds.height) * 100}%`);
+      portrait.style.setProperty('--reveal-x', `${((event.clientX - imageBounds.left) / imageBounds.width) * 100}%`);
+      portrait.style.setProperty('--reveal-y', `${((event.clientY - imageBounds.top) / imageBounds.height) * 100}%`);
+      portrait.classList.add('is-glowing');
+    });
+    portrait.addEventListener('pointerleave', () => {
+      portrait.classList.remove('is-glowing');
+    });
+  });
+
+  document.querySelectorAll('.spotlight').forEach((element) => {
+    element.addEventListener('pointermove', (event) => {
+      const bounds = element.getBoundingClientRect();
+      const x = ((event.clientX - bounds.left) / bounds.width) * 100;
+      const y = ((event.clientY - bounds.top) / bounds.height) * 100;
+      element.style.setProperty('--spotlight-x', `${x}%`);
+      element.style.setProperty('--spotlight-y', `${y}%`);
+    });
+  });
+
+  const hero = document.querySelector('.interactive-hero');
+  if (hero) {
+    const visual = hero.querySelector('.tilt-panel');
+    hero.addEventListener('pointermove', (event) => {
+      hero.classList.add('pointer-glow-active');
+      const bounds = hero.getBoundingClientRect();
+      hero.style.setProperty('--mouse-x', `${event.clientX - bounds.left}px`);
+      hero.style.setProperty('--mouse-y', `${event.clientY - bounds.top}px`);
+
+      if (visual) {
+        const panel = visual.getBoundingClientRect();
+        const x = Math.max(-0.5, Math.min(0.5, (event.clientX - panel.left) / panel.width - 0.5));
+        const y = Math.max(-0.5, Math.min(0.5, (event.clientY - panel.top) / panel.height - 0.5));
+        visual.style.setProperty('--spotlight-x', `${(x + 0.5) * 100}%`);
+        visual.style.setProperty('--spotlight-y', `${(y + 0.5) * 100}%`);
+        visual.style.setProperty('--tilt-x', `${-y * 4}deg`);
+        visual.style.setProperty('--tilt-y', `${x * 5}deg`);
+      }
+    });
+    hero.addEventListener('pointerleave', () => {
+      hero.classList.remove('pointer-glow-active');
+      if (visual) {
+        visual.style.setProperty('--tilt-x', '0deg');
+        visual.style.setProperty('--tilt-y', '0deg');
+      }
+    });
+  }
+
+  document.querySelectorAll('.magnetic').forEach((button) => {
+    button.addEventListener('pointermove', (event) => {
+      const bounds = button.getBoundingClientRect();
+      const x = event.clientX - bounds.left - bounds.width / 2;
+      const y = event.clientY - bounds.top - bounds.height / 2;
+      button.style.translate = `${x * 0.1}px ${y * 0.16}px`;
+    });
+    button.addEventListener('pointerleave', () => {
+      button.style.translate = '0 0';
+    });
+  });
+}
+
+const revealTargets = document.querySelectorAll(
+  '.service-card, .process-list article, .intro-content, .capability-list article, .values-grid article',
+);
+if ('IntersectionObserver' in window && !reduceMotion && !isPhone) {
+  revealTargets.forEach((target) => target.classList.add('reveal'));
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealTargets.forEach((target) => revealObserver.observe(target));
+}
+
+// On small screens, the first tap reveals the address; the next opens the mail app.
+const emailRevealLinks = document.querySelectorAll('[data-email-reveal]');
+const smallScreen = window.matchMedia('(max-width: 700px)');
+emailRevealLinks.forEach((link) => {
+  link.addEventListener('click', (event) => {
+    if (!smallScreen.matches || link.classList.contains('is-revealed')) return;
+    event.preventDefault();
+    link.classList.add('is-revealed');
+  });
+});
+// Measure both labels so each email button sizes to the text currently shown.
+emailRevealLinks.forEach((link) => {
+  const prompt = link.querySelector('.email-prompt');
+  const address = link.querySelector('.email-address');
+  if (!prompt || !address) return;
+  const setWidths = () => {
+    link.style.setProperty('--prompt-width', Math.ceil(prompt.getBoundingClientRect().width) + 'px');
+    link.style.setProperty('--address-width', Math.ceil(address.getBoundingClientRect().width) + 'px');
+  };
+  setWidths();
+  if ('ResizeObserver' in window) new ResizeObserver(setWidths).observe(link);
+  else window.addEventListener('resize', setWidths);
+});
+// Allow keyboard users to close the mobile menu and return focus to its toggle.
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !menuButton || !navigation || !navigation.classList.contains('open')) return;
+  navigation.classList.remove('open');
+  menuButton.setAttribute('aria-expanded', 'false');
+  menuButton.setAttribute('aria-label', menuLabels.open);
+  menuButton.focus();
+});
