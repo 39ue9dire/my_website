@@ -2,6 +2,10 @@
 
 This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
 
+## [1.2.1] — 2026-12-17
+
+- Updated the Say It project pages to explain the simpler Message tab and latest Android patch.
+
 ## [1.2.0] — 2026-12-17
 
 - Updated the Say It project pages with the sentence builder and 1.2.0 release.
