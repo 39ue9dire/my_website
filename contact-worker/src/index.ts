@@ -102,6 +102,33 @@ export default {
 			return json({ success: true }, 200, origin);
 		}
 
+		const turnstileToken = clean(payload.turnstileToken, 2_048);
+		if (!turnstileToken) {
+			return json({ error: "Complete the quick check and try again.", code: "turnstile-failed" }, 400, origin);
+		}
+
+		try {
+			const verificationResponse = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({
+					secret: env.TURNSTILE_SECRET,
+					response: turnstileToken,
+					remoteip: ip,
+				}),
+			});
+			const verification = await verificationResponse.json() as {
+				success?: boolean;
+				hostname?: string;
+				action?: string;
+			};
+			if (!verification.success || !["pablorobalino.com", "www.pablorobalino.com"].includes(verification.hostname ?? "") || verification.action !== "contact") {
+				return json({ error: "Complete the quick check and try again.", code: "turnstile-failed" }, 400, origin);
+			}
+		} catch {
+			return json({ error: "The quick check is temporarily unavailable. Please try again shortly.", code: "turnstile-failed" }, 503, origin);
+		}
+
 		const name = clean(payload.name, 100);
 		const email = clean(payload.email, 254);
 		const subject = clean(payload.subject, 120).replace(/[\r\n]+/g, " ");
@@ -131,7 +158,7 @@ export default {
 			});
 			return json({ success: true }, 200, origin);
 		} catch {
-			return json({ error: "The message could not be sent right now. Please try again later." }, 502, origin);
+			return json({ error: "The message could not be sent right now. Please try again later.", code: "send-failed" }, 502, origin);
 		}
 	},
 } satisfies ExportedHandler;

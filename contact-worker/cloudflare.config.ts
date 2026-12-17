@@ -9,6 +9,7 @@ export default defineConfig({
 		env: {
 			EMAIL: bindings.sendEmail(),
 			CONTACT_TO: bindings.secret(),
+			TURNSTILE_SECRET: bindings.secret(),
 		},
 	},
 });

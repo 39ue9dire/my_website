@@ -2,6 +2,11 @@
 
 This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
 
+## [1.3.1] — 2026-12-17
+
+- Added Cloudflare Turnstile checks to the English and Spanish contact forms.
+- Verify tokens in the contact Worker before sending messages.
+
 ## [1.3.0] — 2026-12-17
 
 - Replaced the mail app link with an accessible bilingual contact form and a private Cloudflare email worker.

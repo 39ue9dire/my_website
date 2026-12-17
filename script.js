@@ -192,6 +192,8 @@ document.querySelectorAll('[data-contact-form]').forEach((form) => {
 
     const values = Object.fromEntries(new FormData(form).entries());
     values.startedAt = Number(values.startedAt);
+    values.turnstileToken = values['cf-turnstile-response'];
+    delete values['cf-turnstile-response'];
 
     try {
       const response = await fetch(form.dataset.endpoint, {
@@ -200,15 +202,23 @@ document.querySelectorAll('[data-contact-form]').forEach((form) => {
         body: JSON.stringify(values),
       });
       const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.error || 'Unable to send');
+      if (!response.ok || !result.success) throw new Error(result.code || 'send-failed');
       form.reset();
+      window.turnstile?.reset();
       startedAt.value = String(Date.now());
       status.textContent = isSpanishPage ? 'Gracias. Tu mensaje llegó y te responderé pronto.' : 'Thank you. Your message is on its way, and I’ll get back to you soon.';
       status.classList.add('is-success');
-    } catch (_) {
-      status.textContent = isSpanishPage
-        ? 'No se pudo enviar el mensaje. Revisa tu conexión e inténtalo de nuevo.'
-        : 'Your message could not be sent. Check your connection and try again.';
+    } catch (error) {
+      window.turnstile?.reset();
+      if (error instanceof Error && error.message === 'turnstile-failed') {
+        status.textContent = isSpanishPage
+          ? 'Completa la verificación y vuelve a intentarlo.'
+          : 'Complete the quick check and try again.';
+      } else {
+        status.textContent = isSpanishPage
+          ? 'No se pudo enviar el mensaje. Revisa tu conexión e inténtalo de nuevo.'
+          : 'Your message could not be sent. Check your connection and try again.';
+      }
       status.classList.add('is-error');
     } finally {
       submit.disabled = false;
