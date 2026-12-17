@@ -178,3 +178,43 @@ document.addEventListener('keydown', (event) => {
   menuButton.setAttribute('aria-label', menuLabels.open);
   menuButton.focus();
 });
+const copyEmailButton = document.querySelector('[data-copy-email]');
+if (copyEmailButton) {
+  const copyStatus = document.querySelector('#copy-email-status');
+  const isSpanishPage = document.documentElement.lang === 'es';
+  copyEmailButton.addEventListener('click', async () => {
+    const address = copyEmailButton.dataset.copyEmail;
+    let copied = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(address);
+        copied = true;
+      } else {
+        const field = document.createElement('textarea');
+        field.value = address;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        copied = document.execCommand('copy');
+        field.remove();
+      }
+    } catch (_) {
+      copied = false;
+    }
+    if (copyStatus) {
+      copyStatus.textContent = copied
+        ? (isSpanishPage ? 'Correo copiado.' : 'Email copied.')
+        : (isSpanishPage ? 'No se pudo copiar. Puedes seleccionar el correo al mostrarlo.' : 'Could not copy. Reveal the email to select it.');
+    }
+  });
+}
+
+document.addEventListener('pointerdown', (event) => {
+  if (!menuButton || !navigation || !navigation.classList.contains('open')) return;
+  if (event.target.closest('.site-header')) return;
+  navigation.classList.remove('open');
+  menuButton.setAttribute('aria-expanded', 'false');
+  menuButton.setAttribute('aria-label', menuLabels.open);
+});
