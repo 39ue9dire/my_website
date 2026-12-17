@@ -2,6 +2,10 @@
 
 This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
 
+## [1.2.2] — 2026-12-17
+
+- Updated the Say It project pages for the spacing and signature clipping fixes.
+
 ## [1.2.1] — 2026-12-17
 
 - Updated the Say It project pages to explain the simpler Message tab and latest Android patch.

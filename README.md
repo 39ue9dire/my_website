@@ -1,6 +1,6 @@
 # Pablo Robalino — Portfolio
 
-Current release: **1.2.1**. See the [changelog](CHANGELOG.md). The site uses Semantic Versioning (`MAJOR.MINOR.PATCH`).
+Current release: **1.2.2**. See the [changelog](CHANGELOG.md). The site uses Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
 A bilingual portfolio for Pablo Robalino, bringing visual design, web development, and Christian faith together in work shaped by service and care.
 
@@ -30,7 +30,7 @@ A bilingual portfolio for Pablo Robalino, bringing visual design, web developmen
 Say It is a free, offline-friendly English–Spanish communication board for Android. Its Android source is maintained in a separate repository. The separate Say It website links to the source repository and current Android release.
 
 - [Say It source repository](https://github.com/39ue9dire/sayit)
-- [Download Say It 1.2.1 for Android](https://github.com/39ue9dire/sayit/releases/download/v1.2.1/sayit_1.2.1.apk)
+- [Download Say It 1.2.2 for Android](https://github.com/39ue9dire/sayit/releases/download/v1.2.2/sayit_1.2.2.apk)
 
 ## Run locally
 
