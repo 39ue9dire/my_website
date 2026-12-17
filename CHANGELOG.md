@@ -2,6 +2,10 @@
 
 This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
 
+## [1.2.4] — 2026-12-17
+
+- Updated the Bitcoin donation QR, receiving address, and payment link with the new payment request.
+
 ## [1.2.3] — 2026-12-17
 
 - Updated the project release reference for the improved Android navigation labels and spacing.
