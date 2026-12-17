@@ -2,6 +2,10 @@
 
 This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
 
+## [1.3.0] — 2026-12-17
+
+- Replaced the mail app link with an accessible bilingual contact form and a private Cloudflare email worker.
+
 ## [1.2.4] — 2026-12-17
 
 - Updated the Bitcoin donation QR, receiving address, and payment link with the new payment request.

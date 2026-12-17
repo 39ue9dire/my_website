@@ -79,6 +79,35 @@ body.page-leaving{opacity:0;transform:translateY(-5px);pointer-events:none}
 
 /* Soft front light follows the pointer across the transparent portrait */
 .portrait-front-glow{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(130px circle at var(--portrait-x,50%) var(--portrait-y,36%),rgba(255,248,235,.58),rgba(var(--header-pointer-rgb),.16) 40%,transparent 76%);opacity:.12;mix-blend-mode:soft-light;transition:opacity .35s ease;-webkit-mask-image:url("assets/pablo-portrait.png");-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain;-webkit-mask-position:center bottom;mask-image:url("assets/pablo-portrait.png");mask-repeat:no-repeat;mask-size:contain;mask-position:center bottom}
+
+/* Accessible contact form */
+.contact-form-section{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,8vw,116px);align-items:start;background:#f1f3f8}
+.contact-form-intro{max-width:470px}
+.contact-form-intro .eyebrow{color:#4d5b9e}
+.contact-form-intro h2{margin:20px 0;font:500 clamp(38px,5vw,64px)/1.02 var(--display);letter-spacing:-.07em}
+.contact-form-intro .serif-word{color:#5364d8}
+.contact-form-intro p{max-width:390px;color:#596174;font-size:14px;line-height:1.85}
+.contact-form{display:grid;gap:22px;width:100%;max-width:680px;padding:clamp(22px,4vw,38px);border:1px solid #dce0eb;border-radius:24px;background:#fff;box-shadow:0 18px 48px rgba(22,31,60,.06)}
+.contact-field-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.contact-field{display:grid;gap:8px;min-width:0}
+.contact-field label{color:#252b3a;font-size:12px;font-weight:700}
+.contact-field label span,.contact-field-hint{color:#737a8a;font-size:11px;font-weight:400}
+.contact-field input,.contact-field textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid #cbd1df;border-radius:11px;background:#fcfcfe;color:#171c28;font:14px/1.55 var(--sans);transition:border-color .18s,box-shadow .18s,background .18s}
+.contact-field textarea{min-height:155px;resize:vertical}
+.contact-field input::placeholder{color:#858b98}
+.contact-field input:focus,.contact-field textarea:focus{border-color:#586be3;background:#fff;box-shadow:0 0 0 3px rgba(88,107,227,.14);outline:none}
+.contact-honeypot{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+.contact-submit-row{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
+.contact-submit-button{display:inline-flex;min-height:50px;align-items:center;justify-content:center;gap:24px;padding:0 19px;border:0;border-radius:999px;background:var(--lime);color:#131821;font:700 12px var(--sans);cursor:pointer;transition:transform .18s,background .18s,opacity .18s}
+.contact-submit-button:hover:not(:disabled){background:#d9ff83;transform:translateY(-2px)}
+.contact-submit-button:disabled{cursor:wait;opacity:.65}
+.contact-submit-button span+span{color:#3f4caa;font-size:16px}
+.contact-form-privacy{max-width:260px;margin:0;color:#697183;font-size:11px;line-height:1.6}
+.contact-form-status{min-height:1.5em;margin:0;color:#315d3c;font-size:13px;line-height:1.6}
+.contact-form-status.is-error{color:#a12f35}
+.contact-form-status.is-success{font-weight:600}
+@media(max-width:760px){.contact-form-section{grid-template-columns:1fr;gap:28px}.contact-form-intro h2{font-size:clamp(38px,10vw,56px)}.contact-form{gap:18px;padding:22px;border-radius:20px}}
+@media(max-width:480px){.contact-field-grid{grid-template-columns:1fr;gap:18px}.contact-submit-row{align-items:flex-start;flex-direction:column}.contact-form-privacy{max-width:none}.contact-form input,.contact-form textarea{font-size:16px}}
 .about-portrait-wrap.is-glowing .portrait-front-glow{opacity:.82}
 @media(max-width:760px) and (pointer:coarse){.portrait-front-glow{background:radial-gradient(ellipse at 50% 34%,rgba(255,248,235,.44),rgba(var(--header-pointer-rgb),.12) 44%,transparent 78%);opacity:.2;transition:none}}
 

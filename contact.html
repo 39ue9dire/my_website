@@ -33,9 +33,20 @@
         <p class="eyebrow"><span class="eyebrow-line"></span> Start with a conversation</p>
         <h1>What are you<br />hoping to <span class="serif-word">make?</span></h1>
         <p class="subpage-lede">It’s okay if the idea is still taking shape. Tell me what’s on your mind, what feels difficult, or who you’re hoping to help.</p>
-        <div class="contact-actions"><a class="contact-button email-reveal" data-email-reveal href="mailto:hello@pablorobalino.com?subject=Hello%20Pablo%20Robalino" aria-label="Email hello@pablorobalino.com"><span class="email-copy"><span class="email-prompt">Email me</span><span class="email-address" aria-hidden="true">hello@pablorobalino.com</span></span><span class="email-icon" aria-hidden="true">↗</span></a>
-        <button class="copy-email-button" type="button" data-copy-email="hello@pablorobalino.com">Copy email</button></div><p class="copy-email-status" id="copy-email-status" role="status" aria-live="polite"></p>
+        <div class="contact-actions"><a class="contact-button" href="#contact-form">Write me a message <span aria-hidden="true">↓</span></a></div>
         <div class="subpage-meta"><span>PABLO ROBALINO</span><span>03 — 03</span></div>
+      </section>
+      <section class="contact-form-section section-pad" id="contact-form" aria-labelledby="contact-form-title">
+        <div class="contact-form-intro"><span class="eyebrow">A simple way to reach me</span><h2 id="contact-form-title">Tell me what’s<br /><span class="serif-word">on your mind.</span></h2><p>Your message goes straight to my inbox. I’ll reply to the email you include here.</p></div>
+        <form class="contact-form" data-contact-form data-endpoint="https://pablorobalino-contact.robalinopablo48.workers.dev/api/contact">
+          <div class="contact-field-grid"><div class="contact-field"><label for="contact-name">Your name <span>(optional)</span></label><input id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" /></div><div class="contact-field"><label for="contact-email">Your email</label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required /></div></div>
+          <div class="contact-field"><label for="contact-subject">What’s this about? <span>(optional)</span></label><input id="contact-subject" name="subject" type="text" maxlength="120" placeholder="A project idea, question, or something else" /></div>
+          <div class="contact-field"><label for="contact-message">Your message</label><textarea id="contact-message" name="message" rows="6" minlength="10" maxlength="4000" required></textarea><span class="contact-field-hint">A few sentences are plenty.</span></div>
+          <div class="contact-honeypot" aria-hidden="true"><label for="contact-website">Leave this field blank</label><input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+          <input name="startedAt" type="hidden" value="" />
+          <div class="contact-submit-row"><button class="contact-submit-button" type="submit"><span>Send message</span><span aria-hidden="true">↗</span></button><p class="contact-form-privacy">I’ll use your details only to respond to your message.</p></div>
+          <p class="contact-form-status" data-contact-status role="status" aria-live="polite"></p>
+        </form>
       </section>
       <section class="contact-guidance section-pad"><span class="eyebrow">A few useful details</span><div class="guidance-grid"><article><span>01</span><h3>What’s the need?</h3><p>A challenge, an idea, or something you’d like to make easier.</p></article><article><span>02</span><h3>Who is it for?</h3><p>The people or community you hope the work will serve.</p></article><article><span>03</span><h3>What happens next?</h3><p>We’ll talk it through and decide together whether there’s a good first step.</p></article></div><p class="sayit-contact-context">One example of a useful tool I’m learning to make is <a class="sayit-inline-link" href="https://sayit.pablorobalino.com/">Say It, a bilingual communication app <span aria-hidden="true">↗</span></a>.</p></section>
       <section class="contact-note"><p>My Christian faith calls me to act with love and truth.</p><span>1 JOHN 3:18</span></section>

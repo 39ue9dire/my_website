@@ -1,6 +1,6 @@
 # Pablo Robalino — Portfolio
 
-Current release: **1.2.4**. See the [changelog](CHANGELOG.md). The site uses Semantic Versioning (`MAJOR.MINOR.PATCH`).
+Current release: **1.3.0**. See the [changelog](CHANGELOG.md). The site uses Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
 A bilingual portfolio for Pablo Robalino, bringing visual design, web development, and Christian faith together in work shaped by service and care.
 
@@ -11,7 +11,7 @@ A bilingual portfolio for Pablo Robalino, bringing visual design, web developmen
 - Interactive page headers, cursor-aware lighting, and animated transitions.
 - Project 01 case study and a monthly project practice.
 - Contextual links to the separate Say It website at [sayit.pablorobalino.com](https://sayit.pablorobalino.com/).
-- Accessible navigation, reduced-motion support, and direct email contact.
+- Accessible navigation, reduced-motion support, and a bilingual contact form.
 
 ## Project files
 
@@ -23,6 +23,7 @@ A bilingual portfolio for Pablo Robalino, bringing visual design, web developmen
 - contact.html / contact-es.html — Contact pages.
 - styles.css — Site styles and responsive layouts.
 - script.js — Navigation, page transitions, and interactive effects.
+- contact-worker/ — Cloudflare Worker that sends form messages through Cloudflare Email Service.
 - assets/ — Images and signature artwork referenced by the pages.
 
 ## Say It Android app
@@ -35,6 +36,8 @@ Say It is a free, offline-friendly English–Spanish communication board for And
 ## Run locally
 
 This is a static website with no build step or package installation.
+
+The contact form submits to the separate `contact-worker` project. Its `CONTACT_TO` secret should be set to the verified destination that receives mail for `hello@pablorobalino.com`.
 
 1. Open index.html in a browser, or serve this folder locally.
 2. For example, run python -m http.server 8000 from this folder.

@@ -163,29 +163,6 @@ if ('IntersectionObserver' in window && !reduceMotion && !isPhone) {
   revealTargets.forEach((target) => revealObserver.observe(target));
 }
 
-// On small screens, the first tap reveals the address; the next opens the mail app.
-const emailRevealLinks = document.querySelectorAll('[data-email-reveal]');
-const smallScreen = window.matchMedia('(max-width: 700px)');
-emailRevealLinks.forEach((link) => {
-  link.addEventListener('click', (event) => {
-    if (!smallScreen.matches || link.classList.contains('is-revealed')) return;
-    event.preventDefault();
-    link.classList.add('is-revealed');
-  });
-});
-// Measure both labels so each email button sizes to the text currently shown.
-emailRevealLinks.forEach((link) => {
-  const prompt = link.querySelector('.email-prompt');
-  const address = link.querySelector('.email-address');
-  if (!prompt || !address) return;
-  const setWidths = () => {
-    link.style.setProperty('--prompt-width', Math.ceil(prompt.getBoundingClientRect().width) + 'px');
-    link.style.setProperty('--address-width', Math.ceil(address.getBoundingClientRect().width) + 'px');
-  };
-  setWidths();
-  if ('ResizeObserver' in window) new ResizeObserver(setWidths).observe(link);
-  else window.addEventListener('resize', setWidths);
-});
 // Allow keyboard users to close the mobile menu and return focus to its toggle.
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape' || !menuButton || !navigation || !navigation.classList.contains('open')) return;
@@ -194,38 +171,51 @@ document.addEventListener('keydown', (event) => {
   menuButton.setAttribute('aria-label', menuLabels.open);
   menuButton.focus();
 });
-const copyEmailButton = document.querySelector('[data-copy-email]');
-if (copyEmailButton) {
-  const copyStatus = document.querySelector('#copy-email-status');
+document.querySelectorAll('[data-contact-form]').forEach((form) => {
+  const status = form.querySelector('[data-contact-status]');
+  const submit = form.querySelector('[type="submit"]');
+  const startedAt = form.elements.namedItem('startedAt');
   const isSpanishPage = document.documentElement.lang === 'es';
-  copyEmailButton.addEventListener('click', async () => {
-    const address = copyEmailButton.dataset.copyEmail;
-    let copied = false;
+  if (!(form instanceof HTMLFormElement) || !status || !(submit instanceof HTMLButtonElement) || !startedAt) return;
+
+  startedAt.value = String(Date.now());
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const buttonLabel = submit.querySelector('span');
+    const idleLabel = buttonLabel?.textContent ?? '';
+    submit.disabled = true;
+    if (buttonLabel) buttonLabel.textContent = isSpanishPage ? 'Enviando…' : 'Sending…';
+    status.textContent = isSpanishPage ? 'Enviando tu mensaje…' : 'Sending your message…';
+    status.classList.remove('is-error', 'is-success');
+
+    const values = Object.fromEntries(new FormData(form).entries());
+    values.startedAt = Number(values.startedAt);
+
     try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(address);
-        copied = true;
-      } else {
-        const field = document.createElement('textarea');
-        field.value = address;
-        field.setAttribute('readonly', '');
-        field.style.position = 'fixed';
-        field.style.opacity = '0';
-        document.body.appendChild(field);
-        field.select();
-        copied = document.execCommand('copy');
-        field.remove();
-      }
+      const response = await fetch(form.dataset.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(values),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || 'Unable to send');
+      form.reset();
+      startedAt.value = String(Date.now());
+      status.textContent = isSpanishPage ? 'Gracias. Tu mensaje llegó y te responderé pronto.' : 'Thank you. Your message is on its way, and I’ll get back to you soon.';
+      status.classList.add('is-success');
     } catch (_) {
-      copied = false;
-    }
-    if (copyStatus) {
-      copyStatus.textContent = copied
-        ? (isSpanishPage ? 'Correo copiado.' : 'Email copied.')
-        : (isSpanishPage ? 'No se pudo copiar. Puedes seleccionar el correo al mostrarlo.' : 'Could not copy. Reveal the email to select it.');
+      status.textContent = isSpanishPage
+        ? 'No se pudo enviar el mensaje. Revisa tu conexión e inténtalo de nuevo.'
+        : 'Your message could not be sent. Check your connection and try again.';
+      status.classList.add('is-error');
+    } finally {
+      submit.disabled = false;
+      if (buttonLabel) buttonLabel.textContent = idleLabel;
     }
   });
-}
+});
 
 document.addEventListener('pointerdown', (event) => {
   if (!menuButton || !navigation || !navigation.classList.contains('open')) return;
