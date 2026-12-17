@@ -1,0 +1,15 @@
+# Changelog
+
+This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
+
+## [1.1.0] — 2026-12-17
+
+- Added a concise version and release-notes link to every page footer.
+- Updated the Say It case study to describe its new portable phrase backup feature and current release.
+- Kept the site static, bilingual, and deployable without a build step.
+
+## Versioning policy
+
+- **MAJOR** for incompatible changes to published interfaces or site structure.
+- **MINOR** for backward-compatible features or meaningful content additions.
+- **PATCH** for backward-compatible fixes and small refinements.

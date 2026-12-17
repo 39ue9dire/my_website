@@ -25,6 +25,22 @@ if (menuButton && navigation) {
 const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
 
+const footerDetails = document.querySelector('.site-footer > span');
+if (footerDetails) {
+  fetch(new URL('version.json', document.baseURI), { cache: 'no-store' })
+    .then((response) => response.ok ? response.json() : null)
+    .then((release) => {
+      if (!release || !/^\d+\.\d+\.\d+$/.test(release.version)) return;
+      const link = document.createElement('a');
+      link.className = 'version-link';
+      link.href = 'CHANGELOG.md';
+      link.textContent = `${isSpanish ? 'Versión' : 'Version'} ${release.version} · ${isSpanish ? 'Novedades' : 'What’s new'}`;
+      link.setAttribute('aria-label', `${isSpanish ? 'Cambios de la versión' : 'Release notes for version'} ${release.version}`);
+      footerDetails.append(' · ', link);
+    })
+    .catch(() => {});
+}
+
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(pointer: fine)').matches;
 const isPhone = window.matchMedia('(max-width: 760px) and (pointer: coarse)').matches;

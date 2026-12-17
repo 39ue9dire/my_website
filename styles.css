@@ -181,7 +181,7 @@ body.page-leaving{opacity:0;transform:translateY(-5px);pointer-events:none}
 .language-proficiency i{color:var(--lime);font-size:11px;font-style:normal}
 .source-link{color:inherit;font-size:10px;opacity:.78;transition:opacity .2s,color .2s}
 .source-link:hover{color:var(--blue-deep);opacity:1}
-.site-footer .source-link:focus-visible{outline-offset:5px}
+.site-footer .source-link:focus-visible{outline-offset:5px}.site-footer .version-link{color:inherit;text-decoration:underline;text-decoration-color:#aeb4c1;text-underline-offset:3px;white-space:nowrap}.site-footer .version-link:hover,.site-footer .version-link:focus-visible{color:var(--blue)}
 
 .contact-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}.contact-actions .contact-button{margin:0}.copy-email-button{min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.38);border-radius:999px;background:transparent;color:#f3f5fc;font:600 11px var(--sans);cursor:pointer;transition:background .2s,border-color .2s,color .2s}.copy-email-button:hover{border-color:var(--lime);background:rgba(200,245,106,.1)}.copy-email-button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}.copy-email-status{min-height:1.5em;margin:8px 0 0;color:#d7dbea;font-size:12px}.copy-email-status:empty{margin:0;min-height:0}
 
