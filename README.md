@@ -27,7 +27,7 @@ A bilingual portfolio for Pablo Robalino, bringing visual design, web developmen
 
 ## Say It Android app
 
-Say It is a free, offline-friendly English–Spanish communication board for Android. Its Android source is maintained in a separate repository. The separate Say It website links to the source repository and beta APK.
+Say It is a free, offline-friendly English–Spanish communication board for Android. Its Android source is maintained in a separate repository. The separate Say It website links to the source repository and current Android release.
 
 - [Say It source repository](https://github.com/39ue9dire/sayit)
 - [Download Say It 1.1.0 for Android](https://github.com/39ue9dire/sayit/releases/download/v1.1.0/sayit_1.1.0.apk)
