@@ -2,6 +2,10 @@
 
 This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
 
+## [1.2.3] — 2026-12-17
+
+- Updated the project release reference for the improved Android navigation labels and spacing.
+
 ## [1.2.2] — 2026-12-17
 
 - Updated the Say It project pages for the spacing and signature clipping fixes.
