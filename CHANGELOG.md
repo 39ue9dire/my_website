@@ -2,6 +2,11 @@
 
 This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
 
+## [1.2.0] — 2026-12-17
+
+- Updated the Say It project pages with the sentence builder and 1.2.0 release.
+- Linked the new release from the portfolio project listing in English and Spanish.
+
 ## [1.1.0] — 2026-12-17
 
 - Added a concise version and release-notes link to every page footer.
