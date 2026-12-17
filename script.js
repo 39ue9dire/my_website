@@ -218,3 +218,33 @@ document.addEventListener('pointerdown', (event) => {
   menuButton.setAttribute('aria-expanded', 'false');
   menuButton.setAttribute('aria-label', menuLabels.open);
 });
+
+const bitcoinCopyButton = document.querySelector('[data-copy-bitcoin]');
+if (bitcoinCopyButton) {
+  const bitcoinCopyStatus = document.querySelector('#copy-bitcoin-status');
+  const isSpanishDonationPage = document.documentElement.lang === 'es';
+  bitcoinCopyButton.addEventListener('click', async () => {
+    let copied = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(bitcoinCopyButton.dataset.copyBitcoin);
+        copied = true;
+      } else {
+        const field = document.createElement('textarea');
+        field.value = bitcoinCopyButton.dataset.copyBitcoin;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        copied = document.execCommand('copy');
+        field.remove();
+      }
+    } catch (_) {
+      copied = false;
+    }
+    if (bitcoinCopyStatus) bitcoinCopyStatus.textContent = copied
+      ? (isSpanishDonationPage ? 'Dirección copiada.' : 'Address copied.')
+      : (isSpanishDonationPage ? 'No se pudo copiar. Selecciona la dirección manualmente.' : 'Could not copy. Select the address manually.');
+  });
+}

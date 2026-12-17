@@ -374,10 +374,6 @@ body.page-leaving{opacity:0;transform:translateY(-5px);pointer-events:none}
 .source-link{color:inherit;font-size:10px;opacity:.78;transition:opacity .2s,color .2s}
 .source-link:hover{color:var(--blue-deep);opacity:1}
 .site-footer .source-link:focus-visible{outline-offset:5px}
-.kofi-link{display:inline-flex;align-items:center;gap:7px;color:inherit;font-size:10px;opacity:.82;transition:opacity .2s,color .2s}
-.kofi-link:hover{color:var(--blue-deep);opacity:1}
-.kofi-icon{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.site-footer .kofi-link:focus-visible{outline-offset:5px}
 
 .contact-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}.contact-actions .contact-button{margin:0}.copy-email-button{min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.38);border-radius:999px;background:transparent;color:#f3f5fc;font:600 11px var(--sans);cursor:pointer;transition:background .2s,border-color .2s,color .2s}.copy-email-button:hover{border-color:var(--lime);background:rgba(200,245,106,.1)}.copy-email-button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}.copy-email-status{min-height:1.5em;margin:8px 0 0;color:#d7dbea;font-size:12px}.copy-email-status:empty{margin:0;min-height:0}
 
@@ -395,3 +391,38 @@ body.page-leaving{opacity:0;transform:translateY(-5px);pointer-events:none}
 .ai-copy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,7vw,92px)}
 .ai-copy p{max-width:560px;margin:0;color:#586074;font-size:14px;line-height:1.85}
 @media(max-width:700px){.ai-copy{grid-template-columns:1fr;gap:14px}.ai-copy p{font-size:14px;line-height:1.75}.ai-section .section-heading{display:block;margin-bottom:24px}}
+
+.donate-link{display:inline-flex;align-items:center;gap:7px;color:inherit;font-size:10px;opacity:.84;transition:opacity .2s,color .2s}
+.donate-link:hover{color:var(--blue-deep);opacity:1}
+.donate-symbol{display:grid;place-items:center;width:16px;height:16px;border:1px solid currentColor;border-radius:50%;font-size:10px;font-weight:600;line-height:1}
+.site-footer .donate-link:focus-visible{outline-offset:5px}
+.donation-hero{min-height:420px;padding-bottom:100px}
+.donation-hero h1{font-size:clamp(58px,8vw,102px)}
+.donation-hero h1 .serif-word{color:var(--lime)}
+.donation-section{background:#eef0f7}
+.donation-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.72fr);gap:clamp(28px,7vw,90px);align-items:center;max-width:1050px;margin:0 auto}
+.donation-copy h2{margin:24px 0 18px;font:500 clamp(42px,5.6vw,68px)/1.04 var(--display);letter-spacing:-.07em}
+.donation-copy h2 .serif-word{color:var(--blue-deep)}
+.donation-copy>p{max-width:560px;color:#586074;font-size:14px;line-height:1.85}
+.donation-address-panel{margin-top:26px;padding:20px;border:1px solid #d5d9e5;border-radius:16px;background:#fff;box-shadow:0 15px 40px rgba(25,33,70,.06)}
+.donation-address-label{display:block;margin-bottom:9px;color:#687084;font:9px var(--mono);letter-spacing:.1em}
+.donation-address{display:block;overflow-wrap:anywhere;color:var(--ink);font:600 clamp(12px,1.35vw,16px)/1.65 var(--mono);user-select:all}
+.donation-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:16px}
+.copy-bitcoin-button{min-height:46px;padding:0 18px;border:0;border-radius:999px;background:var(--lime);color:var(--ink);font:600 12px var(--sans);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.copy-bitcoin-button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(20,25,38,.12)}
+.copy-bitcoin-button:focus-visible,.bitcoin-wallet-link:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.bitcoin-wallet-link{color:var(--blue-deep);font-size:11px;font-weight:700}
+.copy-bitcoin-status{min-height:1.5em;margin:9px 0 0;color:#405126;font-size:12px}
+.copy-bitcoin-status:empty{min-height:0;margin:0}
+.donation-privacy{margin-top:20px!important;padding-left:14px;border-left:2px solid var(--lime);font-size:12px!important}
+.donation-privacy strong{color:var(--ink)}
+.donation-qr-card{max-width:390px;margin:0 auto;padding:19px;border:1px solid #e1e4ec;border-radius:20px;background:#fff;box-shadow:0 22px 60px rgba(25,33,70,.09)}
+.donation-qr-card img{display:block;width:100%;height:auto;border-radius:10px}
+.donation-qr-card figcaption{display:flex;align-items:center;gap:12px;padding:15px 4px 1px;color:#687084;font-size:11px;line-height:1.6}
+.donation-qr-card figcaption strong{color:var(--ink);font-size:12px}
+.donation-bitcoin-mark{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:#eef0f7;color:var(--blue-deep);font-size:22px;font-weight:600}
+.donation-note{background:var(--night);color:#fff}
+.donation-note .eyebrow{color:#bdc4d5}
+.donation-note>p{max-width:700px;margin:20px 0;color:#e4e7ef;font-size:clamp(17px,2.4vw,24px);line-height:1.65}
+.donation-note .text-link{color:var(--lime)}
+@media(max-width:700px){.donation-hero{min-height:unset;padding-bottom:78px}.donation-hero h1{font-size:clamp(48px,11vw,68px)}.donation-layout{grid-template-columns:1fr;gap:30px}.donation-copy h2{font-size:clamp(40px,10vw,56px)}.donation-copy>p{font-size:13px}.donation-address-panel{padding:16px}.donation-qr-card{width:min(100%,390px)}.donation-note>p{font-size:16px}}
