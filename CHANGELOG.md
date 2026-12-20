@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.5.8] — 2026-12-20
+
+- Increased interface type and control sizes, and opened up spacing across desktop, tablet, and mobile layouts.
+
+
+
 ## [1.5.7] — 2026-12-20
 
 - Reworked the responsive footer so its brand, details, and action links have clear spacing across screen sizes.
