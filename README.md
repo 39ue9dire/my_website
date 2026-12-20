@@ -1,6 +1,6 @@
 # Pablo Robalino — Portfolio
 
-Current release: **1.3.1**. See the [changelog](CHANGELOG.md). The site uses Semantic Versioning (`MAJOR.MINOR.PATCH`).
+Current release: **1.5.5**. See the [changelog](CHANGELOG.md). The site uses Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
 A bilingual portfolio for Pablo Robalino, bringing visual design, web development, and Christian faith together in work shaped by service and care.
 
@@ -22,6 +22,7 @@ A bilingual portfolio for Pablo Robalino, bringing visual design, web developmen
 - services.html / services-es.html — Services pages.
 - contact.html / contact-es.html — Contact pages.
 - styles.css — Site styles and responsive layouts.
+- llms.txt, robots.txt, and sitemap.xml — Machine-readable site overview and discovery files.
 - script.js — Navigation, page transitions, and interactive effects.
 - contact-worker/ — Cloudflare Worker that sends form messages through Cloudflare Email Service.
 - assets/ — Images and signature artwork referenced by the pages.

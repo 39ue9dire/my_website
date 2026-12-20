@@ -1,0 +1,36 @@
+# Pablo Robalino
+
+> Official bilingual portfolio of Pablo Robalino, an independent visual designer and web developer based in Mexico. The practice combines design and technology to make useful digital experiences and tools, guided by Christian faith and service. The website is available in English and Spanish.
+
+Base URL: https://pablorobalino.com/
+
+## Main pages
+
+- [Home — English](https://pablorobalino.com/): Overview of Pablo's practice, values, and current projects.
+- [About — English](https://pablorobalino.com/about.html): Background, location, and languages.
+- [Projects — English](https://pablorobalino.com/projects.html): Portfolio and project notes.
+- [What I do — English](https://pablorobalino.com/services.html): Visual design, websites, prototypes, and creative technology.
+- [Approach — English](https://pablorobalino.com/services.html#approach): How projects are explored and built.
+- [Contact — English](https://pablorobalino.com/contact.html): Contact form and direct email, hello@pablorobalino.com.
+- [Support free projects](https://pablorobalino.com/donate.html): Optional Bitcoin support for free software.
+
+## Páginas en español
+
+- [Inicio](https://pablorobalino.com/index-es.html): Resumen de la práctica, los valores y los proyectos actuales.
+- [Sobre mí](https://pablorobalino.com/about-es.html): Perfil, ubicación e idiomas.
+- [Proyectos](https://pablorobalino.com/projects-es.html): Portafolio y notas de proyectos.
+- [Qué hago](https://pablorobalino.com/services-es.html): Diseño visual, sitios web, prototipos y tecnología creativa.
+- [Proceso](https://pablorobalino.com/services-es.html#approach): Cómo se exploran y desarrollan los proyectos.
+- [Contacto](https://pablorobalino.com/contact-es.html): Formulario y correo directo, hello@pablorobalino.com.
+- [Apoyar proyectos gratuitos](https://pablorobalino.com/donate-es.html): Apoyo opcional con Bitcoin para el software gratuito.
+
+## Projects and source
+
+- [Say It](https://sayit.pablorobalino.com/): Free Android communication app with bilingual phrase boards and offline support.
+- [Say It source code](https://github.com/39ue9dire/sayit): Android app repository.
+- [Website source code](https://github.com/39ue9dire/my_website): Source repository for this portfolio.
+
+## Contact
+
+- Direct email: hello@pablorobalino.com
+- Bug reports: bug.report@pablorobalino.com

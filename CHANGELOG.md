@@ -1,6 +1,51 @@
 # Changelog
 
+## [1.5.5] — 2026-12-20
+
+- Added structured person, website, and page data; published llms.txt, robots.txt, and a sitemap; and added plain-text contact details to both contact pages.
+
+
+
+## [1.5.4] — 2026-12-20
+
+- Removed the extra bottom padding from the mobile About header so the portrait aligns with the section edge.
+
+
+
+## [1.5.3] — 2026-12-20
+
+- Added Material Symbols Outlined icons at weight 200 throughout English and Spanish pages.
+
+## [1.5.2] — 2026-12-20
+
+- Kept the Bitcoin QR square at responsive sizes so it no longer stretches vertically.
+
+## [1.5.1] — 2026-12-20
+
+- Made page sections and hero backgrounds full-width within the navigation rail, while keeping readable text gutters.
+
+## [1.5.0] — 2026-12-20
+
+- Rebuilt the portfolio styles from a clean stylesheet with a consistent dark terminal interface and responsive navigation rail.
+- Added the refreshed ASCII portrait and dark contact verification styling.
+
+## [1.4.2] — 2026-12-20
+
+- Reworked the portfolio with a dark terminal dashboard look, fixed navigation rail, compact monospace type, and cyan/green status accents.
+- Kept the existing portfolio content and interactive links in place.
+
+## [1.4.1] — 2026-12-20
+
+- Simplified the portfolio into a warmer editorial layout with a quieter palette and updated fonts.
+- Reorganized the home hero into a cleaner interactive topic panel and refined spacing across pages.
+
 This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
+
+## [1.4.0] — 2026-12-20
+
+- Reworked the English and Spanish pages with a minimal white, terminal-inspired interface using the existing blue, navy, and lime palette.
+- Replaced the About page portrait with Pablo's ASCII-art portrait.
+- Added clearer hover, focus, and pressed feedback across navigation, cards, and buttons.
 
 ## [1.3.1] — 2026-12-17
 
