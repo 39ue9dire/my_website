@@ -877,3 +877,19 @@ textarea { min-height: 160px; }
   .site-footer .footer-actions > a { min-height: 52px; padding: 8px 10px; font-size: 11px; overflow-wrap: normal; word-break: normal; }
   .site-footer .footer-actions > .back-to-top { min-height: 42px; }
 }
+
+/* Scripture notes tie faith to each part of the work. */
+.scripture-band { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #090e10; }
+.scripture-quote { max-width: 920px; margin: 18px 0; padding: 14px 17px; border-left: 2px solid var(--green); background: var(--panel); }
+.scripture-quote blockquote { margin: 0; color: var(--text); font: 500 clamp(13px, 1.4vw, 17px)/1.8 var(--mono); }
+.scripture-quote figcaption { margin-top: 10px; color: var(--cyan); font: 500 9px/1.6 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.scripture-band .scripture-quote { max-width: 1000px; margin: 0 auto; padding: 20px 24px; }
+.intro-note .scripture-quote { margin: 18px 0; }
+.faith-content .scripture-quote { margin: 18px 0 0; }
+.donation-note .scripture-quote { max-width: 680px; margin: 18px 0; }
+@media (max-width: 700px) {
+  .scripture-quote { padding: 13px 14px; }
+  .scripture-quote blockquote { font-size: 13px; }
+  .scripture-band .scripture-quote { padding: 16px 17px; }
+  .scripture-quote figcaption { font-size: 9px; }
+}

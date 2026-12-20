@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.6.0] — 2026-12-20
+
+- Added bilingual Bible passages throughout the portfolio, matched to service, creative work, listening, and giving.
+- Made the Christian motivation behind Say It clearer on its English and Spanish project pages.
+
 ## [1.5.9] — 2026-12-20
 
 - Fixed the mobile footer grid so its details and links use the full screen width, with larger tap targets and readable labels.
