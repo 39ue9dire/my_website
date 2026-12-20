@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.5.7] — 2026-12-20
+
+- Reworked the responsive footer so its brand, details, and action links have clear spacing across screen sizes.
+
+
+
 ## [1.5.6] — 2026-12-20
 
 - Made the footer back-to-top control scroll directly to the page start, with reduced-motion support.
