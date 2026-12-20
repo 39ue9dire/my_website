@@ -867,3 +867,13 @@ textarea { min-height: 160px; }
   .site-footer .footer-actions > a { min-height: 48px; padding: 8px 10px; font-size: 9px; }
   .site-footer .footer-actions > .back-to-top { min-height: 40px; }
 }
+
+/* Keep the footer's stacked phone layout on one full-width track. */
+@media (max-width: 700px) {
+  .site-footer { grid-template-columns: minmax(0, 1fr); width: 100%; min-width: 0; }
+  .site-footer > span { width: 100%; min-width: 0; font-size: 11px; }
+  .site-footer > .footer-brand img { width: 90px; }
+  .site-footer .footer-actions { width: 100%; min-width: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .site-footer .footer-actions > a { min-height: 52px; padding: 8px 10px; font-size: 11px; overflow-wrap: normal; word-break: normal; }
+  .site-footer .footer-actions > .back-to-top { min-height: 42px; }
+}

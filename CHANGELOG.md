@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.5.9] — 2026-12-20
+
+- Fixed the mobile footer grid so its details and links use the full screen width, with larger tap targets and readable labels.
+
 ## [1.5.8] — 2026-12-20
 
 - Increased interface type and control sizes, and opened up spacing across desktop, tablet, and mobile layouts.
