@@ -42,6 +42,12 @@ if (footerDetails) {
 }
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.back-to-top').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    window.scrollTo({ top: 0, left: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+});
 const finePointer = window.matchMedia('(pointer: fine)').matches;
 const isPhone = window.matchMedia('(max-width: 760px) and (pointer: coarse)').matches;
 

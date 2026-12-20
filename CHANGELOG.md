@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.5.6] — 2026-12-20
+
+- Made the footer back-to-top control scroll directly to the page start, with reduced-motion support.
+
+
+
 ## [1.5.5] — 2026-12-20
 
 - Added structured person, website, and page data; published llms.txt, robots.txt, and a sitemap; and added plain-text contact details to both contact pages.
