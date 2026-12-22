@@ -1,5 +1,42 @@
 # Changelog
 
+## [1.7.8] — 2026-12-22
+
+- Hid the central Make with Care badge on small screens so it cannot overlap the interactive topic links.
+
+## [1.7.7] — 2026-12-22
+
+- Removed transparent padding beneath the About portrait so the visible artwork meets the section bottom edge.
+
+## [1.7.6] — 2026-12-22
+
+- Stacked the AI reflection paragraphs on small screens and increased their mobile text size for easier reading.
+
+## [1.7.5] — 2026-12-22
+
+- Vertically centered the accent line beside the home page's intro label on both language pages.
+
+## [1.7.4] — 2026-12-22
+
+- Moved the blinking caret with each typed character, including text split across styled runs.
+
+## [1.7.3] — 2026-12-22
+
+- Removed per-letter opacity animations and now append typed characters into a single visual text run to prevent flicker.
+
+## [1.7.2] — 2026-12-22
+
+- Kept animated characters grouped within each text run so labels with flex spacing no longer spread apart.
+
+## [1.7.1] — 2026-12-22
+
+- Changed the previous text wipe into character-by-character typing with a blinking cursor.
+
+## [1.7.0] — 2026-12-22
+
+- Added accessible typewriter reveals to headings and labels across the portfolio, with reduced-motion support.
+- Fixed narrow-screen text overflow and kept the About portrait aligned to the bottom edge on desktop and mobile.
+
 ## [1.6.0] — 2026-12-20
 
 - Added bilingual Bible passages throughout the portfolio, matched to service, creative work, listening, and giving.
@@ -115,3 +152,9 @@ This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PA
 - **MAJOR** for incompatible changes to published interfaces or site structure.
 - **MINOR** for backward-compatible features or meaningful content additions.
 - **PATCH** for backward-compatible fixes and small refinements.
+
+
+
+
+
+

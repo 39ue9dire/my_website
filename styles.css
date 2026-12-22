@@ -199,7 +199,8 @@ main { min-width: 0; margin-left: var(--sidebar); }
 .contact-guidance, .donation-note {
   border-top: 1px solid var(--line); background: var(--bg);
 }
-.intro-label { margin-bottom: 24px; }
+.intro-label { display: flex; align-items: center; gap: 9px; margin-bottom: 24px; }
+.intro-label .eyebrow { margin-bottom: 0; }
 .intro-content, .section-heading, .purpose-section, .faith-content, .project-story,
 .project-reflection-content {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .8fr);
@@ -829,7 +830,10 @@ textarea { min-height: 160px; }
   .hero-visual { padding: 16px; }
   .orbit-stage { min-height: 0; padding: 20px 0 16px; }
   .orbit-stage .orbit-label { min-height: 54px; font-size: 10px; }
+  .visual-core { display: none; }
   .section-pad { padding: 62px 7%; }
+  .ai-copy { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 24px; }
+  .ai-copy p { font-size: 12px; line-height: 1.9; }
   .intro-content, .section-heading, .purpose-section, .faith-content, .project-story, .project-reflection-content, .process, .monthly-commitment, .faith-section, .contact-form-section, .contact-main, .donation-layout { gap: 24px; }
   .intro h2, .section-heading h2, .purpose-section h2, .faith-section h2, .process-left h2, .commitment-intro h2, .contact-main h2, .project-story h2, .project-reflection h2, .subpage-cta h2, .contact-form-intro h2 { font-size: clamp(32px, 8.5vw, 45px); }
   .intro-note p, .section-heading > p, .purpose-copy p, .faith-content p, .process-left > p, .project-story-copy p { font-size: 12px; }
@@ -892,4 +896,83 @@ textarea { min-height: 160px; }
   .scripture-quote blockquote { font-size: 13px; }
   .scripture-band .scripture-quote { padding: 16px 17px; }
   .scripture-quote figcaption { font-size: 9px; }
+}
+
+/* Let text and grid children shrink before they collide or get cut off. */
+main, main > section, main section > *, main .hero-copy, main .hero-visual,
+main .intro-content > *, main .section-heading > *, main .monthly-commitment > *,
+main .commitment-card > *, main .process-list article > *, main .service-grid > *,
+main .values-grid > *, main .guidance-grid > *, .main-nav > a {
+  min-width: 0;
+}
+main h1, main h2, main h3, main p, main a, main button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.hero-actions, .sayit-actions { min-width: 0; }
+.hero-actions > .button { max-width: 100%; white-space: normal; }
+.orbit-stage .orbit-label { max-width: calc(100% - 8px); white-space: normal; }
+.intro-bottom { flex-wrap: wrap; gap: 8px 16px; }
+
+/* Keep the portrait canvas anchored to the section edge at every width. */
+.about-hero { overflow: visible; }
+.about-hero .about-portrait-wrap {
+  bottom: -1px;
+  overflow: visible;
+  margin-bottom: -1px;
+}
+.about-hero .about-portrait-base {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 100%;
+  object-position: center bottom;
+  transform: translateX(-50%);
+}
+.about-hero .about-portrait-reveal { bottom: 0; }
+.about-hero .portrait-front-glow { bottom: 0; }
+@media (max-width: 700px) {
+  .about-hero { padding-bottom: 0; }
+  .about-hero .about-portrait-wrap {
+    position: relative;
+    right: auto;
+    bottom: -1px;
+    width: min(250px, 84vw);
+    height: min(370px, 70svh);
+    margin: 26px auto -1px;
+  }
+}
+@media (max-width: 390px) {
+  .hero { padding-right: 22px; padding-left: 22px; }
+  .hero h1 { font-size: clamp(30px, 9vw, 36px); letter-spacing: -.06em; }
+  .hero-actions > .button { flex-basis: 100%; }
+  .commitment-card { grid-template-columns: 48px minmax(0, 1fr); }
+}
+
+/* The accessible copy stays complete while the visual text types in one run. */
+.typing-accessible {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.typing-run { display: inline; }
+.typing-caret {
+  display: inline-block;
+  width: .55ch;
+  height: .86em;
+  margin-left: .14ch;
+  background: currentColor;
+  vertical-align: -.04em;
+  animation: terminal-caret-blink .72s steps(2, start) infinite;
+}
+@keyframes terminal-caret-blink { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  .typing-caret { display: none; animation: none !important; }
 }

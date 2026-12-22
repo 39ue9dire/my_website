@@ -51,6 +51,77 @@ document.querySelectorAll('.back-to-top').forEach((link) => {
 const finePointer = window.matchMedia('(pointer: fine)').matches;
 const isPhone = window.matchMedia('(max-width: 760px) and (pointer: coarse)').matches;
 
+// Reveal headings and small terminal labels as they enter view. The original
+// text stays in the DOM throughout, so it remains immediately readable to AT.
+const typingTargets = document.querySelectorAll(
+  'main h1, main h2, main h3, main .eyebrow, main .hero-footnote, main .subpage-meta, main .project-hero-meta, main .hero-scroll, main .sayit-meta, main .sayit-step-number, main .sayit-feature-grid article > span, main .service-number, main .capability-index, main .capability-tags',
+);
+if (!reduceMotion && typingTargets.length) {
+  const beginTyping = (element, startDelay = 0) => {
+    if (element.dataset.typingDone) return;
+    element.dataset.typingDone = 'true';
+
+    const textNodes = [];
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.parentElement?.closest('[aria-hidden="true"]')) continue;
+      if (node.nodeValue?.trim()) textNodes.push(node);
+    }
+
+    const speed = 34;
+    const characters = [];
+    textNodes.forEach((node) => {
+      const fullText = node.nodeValue;
+      const accessibleText = document.createElement('span');
+      accessibleText.className = 'typing-accessible';
+      accessibleText.textContent = fullText;
+      const run = document.createElement('span');
+      run.className = 'typing-run';
+      run.setAttribute('aria-hidden', 'true');
+      node.replaceWith(accessibleText, run);
+      Array.from(fullText).forEach((character) => characters.push({ run, character }));
+    });
+
+    if (!characters.length) return;
+    element.classList.add('typing-active');
+    const caret = document.createElement('span');
+    caret.className = 'typing-caret';
+    caret.setAttribute('aria-hidden', 'true');
+    characters[0].run.appendChild(caret);
+    let index = 0;
+    const typeNextCharacter = () => {
+      caret.remove();
+      const next = characters[index];
+      next.run.append(next.character);
+      index += 1;
+      if (index < characters.length) {
+        characters[index].run.appendChild(caret);
+        window.setTimeout(typeNextCharacter, speed);
+      } else {
+        element.classList.remove('typing-active');
+      }
+    };
+    window.setTimeout(typeNextCharacter, startDelay);
+  };
+
+  if ('IntersectionObserver' in window) {
+    const typingObserver = new IntersectionObserver((entries, observer) => {
+      const visibleEntries = entries.filter((entry) => entry.isIntersecting).sort((a, b) => {
+        const verticalOrder = a.boundingClientRect.top - b.boundingClientRect.top;
+        return verticalOrder || a.boundingClientRect.left - b.boundingClientRect.left;
+      });
+      visibleEntries.forEach((entry, index) => {
+        beginTyping(entry.target, index * 55);
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.25 });
+    typingTargets.forEach((target) => typingObserver.observe(target));
+  } else {
+    typingTargets.forEach((target, index) => beginTyping(target, index * 55));
+  }
+}
+
 if (!reduceMotion) {
   document.body.classList.add('page-entering');
   requestAnimationFrame(() => {

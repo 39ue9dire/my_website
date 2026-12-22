@@ -1,6 +1,6 @@
 # Pablo Robalino — Portfolio
 
-Current release: **1.6.0**. See the [changelog](CHANGELOG.md). The site uses Semantic Versioning (`MAJOR.MINOR.PATCH`).
+Current release: **1.7.8**. See the [changelog](CHANGELOG.md). The site uses Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
 A bilingual portfolio for Pablo Robalino, bringing visual design, web development, and Christian faith together in work shaped by service and care.
 
@@ -9,6 +9,7 @@ A bilingual portfolio for Pablo Robalino, bringing visual design, web developmen
 - English and Spanish pages, with English as the default.
 - Responsive layouts for desktop and mobile.
 - Interactive page headers, cursor-aware lighting, and animated transitions.
+- Scroll-triggered, character-by-character typing for headings and terminal labels.
 - Project 01 case study and a monthly project practice.
 - Contextual links to the separate Say It website at [sayit.pablorobalino.com](https://sayit.pablorobalino.com/).
 - Accessible navigation, reduced-motion support, and a bilingual contact form.
@@ -54,3 +55,8 @@ Connect the repository to Cloudflare Pages, leave the build command empty, and s
 ## Source code repository
 
 The website source is available on [GitHub](https://github.com/39ue9dire/my_website).
+
+
+
+
+
