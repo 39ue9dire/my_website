@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.7.10] — 2026-12-22
+
+- Removed inherited desktop padding from the mobile logo link so the signature and menu button share the same vertical center.
+
 ## [1.7.9] — 2026-12-22
 
 - Removed the mobile header's inherited vertical padding so the hamburger button centers cleanly beside the signature.
@@ -156,6 +160,7 @@ This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PA
 - **MAJOR** for incompatible changes to published interfaces or site structure.
 - **MINOR** for backward-compatible features or meaningful content additions.
 - **PATCH** for backward-compatible fixes and small refinements.
+
 
 
 
