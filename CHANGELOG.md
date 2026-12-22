@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.7.9] — 2026-12-22
+
+- Removed the mobile header's inherited vertical padding so the hamburger button centers cleanly beside the signature.
+
 ## [1.7.8] — 2026-12-22
 
 - Hid the central Make with Care badge on small screens so it cannot overlap the interactive topic links.
@@ -152,6 +156,7 @@ This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PA
 - **MAJOR** for incompatible changes to published interfaces or site structure.
 - **MINOR** for backward-compatible features or meaningful content additions.
 - **PATCH** for backward-compatible fixes and small refinements.
+
 
 
 

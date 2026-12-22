@@ -1,6 +1,6 @@
 # Pablo Robalino — Portfolio
 
-Current release: **1.7.8**. See the [changelog](CHANGELOG.md). The site uses Semantic Versioning (`MAJOR.MINOR.PATCH`).
+Current release: **1.7.9**. See the [changelog](CHANGELOG.md). The site uses Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
 A bilingual portfolio for Pablo Robalino, bringing visual design, web development, and Christian faith together in work shaped by service and care.
 
@@ -55,6 +55,7 @@ Connect the repository to Cloudflare Pages, leave the build command empty, and s
 ## Source code repository
 
 The website source is available on [GitHub](https://github.com/39ue9dire/my_website).
+
 
 
 
